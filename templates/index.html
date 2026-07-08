@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesin Kasir   — Terminal Hitung Uang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="eyebrow">CASH RECOGNITION TERMINAL</span>
+      <h1>Mesin <span>Kasir</span></h1>
+    </div>
+    <div class="status-cluster">
+      <div class="status-pill" id="pill-camera">
+        <span class="led"></span> Kamera
+      </div>
+      <div class="status-pill" id="pill-mqtt">
+        <span class="led"></span> MQTT
+      </div>
+      <div class="status-pill" id="pill-sensor">
+        <span class="led"></span> Sensor Magnet
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <!-- Live feed -->
+    <section class="panel viewfinder">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <img id="video" src="{{ url_for('video_feed') }}" alt="Live camera feed">
+      <div class="scan-label">
+        <span class="dot"></span>
+        <span id="detect-label">Menunggu deteksi…</span>
+      </div>
+      <div class="block-overlay" id="block-overlay">
+        <span>KAMERA STANDBY — menunggu Laci ditutup</span>
+      </div>
+    </section>
+
+    <!-- Sidebar tally -->
+    <aside class="panel sidebar">
+      <div class="total-block">
+        <span class="eyebrow">TOTAL TERHITUNG</span>
+        <div class="total-value" id="total-value">Rp 0</div>
+      </div>
+
+      <div class="tile-row">
+        <div class="tile tile-kertas">
+          <span class="tile-label">Kertas</span>
+          <span class="tile-value" id="count-kertas">0</span>
+        </div>
+        <div class="tile tile-logam">
+          <span class="tile-label">Logam</span>
+          <span class="tile-value" id="count-logam">0</span>
+        </div>
+      </div>
+
+      <button id="reset-btn" class="reset-btn">Reset hitungan</button>
+    </aside>
+
+    <!-- Receipt / history -->
+    <section class="panel receipt">
+      <div class="receipt-head">
+        <span class="eyebrow">RIWAYAT DETEKSI</span>
+        <span class="receipt-sub">50 transaksi terakhir</span>
+      </div>
+      <div class="receipt-body" id="history-list">
+        <p class="empty">Belum ada uang terdeteksi.</p>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
