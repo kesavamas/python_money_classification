@@ -1,2 +1,3 @@
 .venv
 upload.ipynb
+__pycache__
